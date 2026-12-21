@@ -1,0 +1,955 @@
+clc
+close all
+clear all
+% % Inicializar um vetor para armazenar o maior período seco de cada ano
+% maiorPeriodoSeco = zeros(2023 - 1981 + 1, 1);
+% 
+% % Loop para cada ano de 1981 a 2023
+% for ano = 1981:2023
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Filtrar os dados para considerar somente precipitações abaixo de 1 mm
+% seco = dados(:, 1) < 1;
+% 
+% % Inicializar variáveis para armazenar o maior período seco do ano
+% maxDiasSecos = 0;
+% diasSecosAtuais = 0;
+% 
+% % Loop pelos dias do ano para contar períodos consecutivos sem chuva
+% for dia = 1:length(seco)
+% if seco(dia)
+% % Incrementar contador de dias secos consecutivos
+% diasSecosAtuais = diasSecosAtuais + 1;
+% else
+% % Atualizar o maior período seco, se necessário, e resetar contador
+% if diasSecosAtuais > maxDiasSecos
+% maxDiasSecos = diasSecosAtuais;
+% end
+% diasSecosAtuais = 0;
+% end
+% end
+% 
+% % Atualizar o maior período seco para o último período caso ele seja o maior
+% if diasSecosAtuais > maxDiasSecos
+% maxDiasSecos = diasSecosAtuais;
+% end
+% 
+% % Armazenar o maior período seco do ano atual
+% maiorPeriodoSeco(ano - 1981 + 1) = maxDiasSecos;
+% end
+% 
+% % Exibir os resultados
+% for ano = 1981:2023
+% fprintf('%d = %d dias consecutivos sem chuva\n', ano, maiorPeriodoSeco(ano - 1981 + 1));
+% end
+% % Inicializar um vetor para armazenar o maior período seco de cada ano
+% maiorPeriodoSeco = zeros(2023 - 1981 + 1, 1);
+% 
+% % Loop para cada ano de 1981 a 2023
+% for ano = 1981:2023
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Filtrar os dados para considerar somente precipitações abaixo de 1 mm
+% seco = dados(:, 1) < 1;
+% 
+% % Inicializar variáveis para armazenar o maior período seco do ano
+% maxDiasSecos = 0;
+% diasSecosAtuais = 0;
+% 
+% % Loop pelos dias do ano para contar períodos consecutivos sem chuva
+% for dia = 1:length(seco)
+% if seco(dia)
+% % Incrementar contador de dias secos consecutivos
+% diasSecosAtuais = diasSecosAtuais + 1;
+% else
+% % Atualizar o maior período seco, se necessário, e resetar contador
+% if diasSecosAtuais > maxDiasSecos
+% maxDiasSecos = diasSecosAtuais;
+% end
+% diasSecosAtuais = 0;
+% end
+% end
+% 
+% % Atualizar o maior período seco para o último período caso ele seja o maior
+% if diasSecosAtuais > maxDiasSecos
+% maxDiasSecos = diasSecosAtuais;
+% end
+% 
+% % Armazenar o maior período seco do ano atual
+% maiorPeriodoSeco(ano - 1981 + 1) = maxDiasSecos;
+% end
+% 
+% % Exibir os resultados
+% for ano = 1981:2023
+% fprintf('%d = %d dias consecutivos sem chuva\n', ano, maiorPeriodoSeco(ano - 1981 + 1));
+% end
+% 
+% % Função para gerar o gráfico com linha de tendência
+% function plotarGrafico(maiorPeriodoSeco)
+% anos = 1981:2023; % Vetor de anos
+% 
+% % Criar o gráfico de pontos
+% figure;
+% scatter(anos, maiorPeriodoSeco, 'filled');
+% hold on;
+% 
+% % Ajustar uma linha de tendência linear
+% p = polyfit(anos, maiorPeriodoSeco, 1);
+% yFit = polyval(p, anos);
+% 
+% % Plotar a linha de tendência
+% plot(anos, yFit, '-r', 'LineWidth', 1.5);
+% 
+% % Configurações do gráfico
+% xlabel('Ano');
+% ylabel('Maior período seco (dias)');
+% title('Maior Período Seco Anual com Linha de Tendência');
+% legend('Períodos Secos', 'Linha de Tendência');
+% grid on;
+% hold off;
+% end
+% 
+% % Chamar a função para gerar o gráfico
+% plotarGrafico(maiorPeriodoSeco);
+% 
+% % Realizar o teste de Mann-Kendall usando ktaub.m
+% % Carregar a função ktaub.m na mesma pasta ou diretório de trabalho
+% 
+% anos = (1981:2023)';
+% [taub, h, sigma, Z, S, sigma_s, sen, n] = ktaub([anos, maiorPeriodoSeco], 0.05);
+% 
+% % Exibir os resultados do teste de Mann-Kendall
+% fprintf('\nResultados do Teste de Mann-Kendall:\n');
+% fprintf('Tau-b de Kendall: %.4f\n', taub);
+% fprintf('Significância (h): %d (1 = tendência significativa, 0 = não significativa)\n', h);
+% fprintf('Estatística Z: %.4f\n', Z);
+% fprintf('Estimativa Sen de inclinação: %.4f dias/ano\n', sen);
+% 
+% 
+% 
+% 
+% % Inicializar um vetor para armazenar o maior período seco de cada ano
+% maiorPeriodoSeco = zeros(2023 - 1981 + 1, 1);
+% 
+% % Loop para cada ano de 1981 a 2023
+% for ano = 1981:2023
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Filtrar os dados para considerar somente precipitações abaixo de 1 mm
+% seco = dados(:, 1) < 1;
+% 
+% % Inicializar variáveis para armazenar o maior período seco do ano
+% maxDiasSecos = 0;
+% diasSecosAtuais = 0;
+% 
+% % Loop pelos dias do ano para contar períodos consecutivos sem chuva
+% for dia = 1:length(seco)
+% if seco(dia)
+% % Incrementar contador de dias secos consecutivos
+% diasSecosAtuais = diasSecosAtuais + 1;
+% else
+% % Atualizar o maior período seco, se necessário, e resetar contador
+% if diasSecosAtuais > maxDiasSecos
+% maxDiasSecos = diasSecosAtuais;
+% end
+% diasSecosAtuais = 0;
+% end
+% end
+% 
+% % Atualizar o maior período seco para o último período caso ele seja o maior
+% if diasSecosAtuais > maxDiasSecos
+% maxDiasSecos = diasSecosAtuais;
+% end
+% 
+% % Armazenar o maior período seco do ano atual
+% maiorPeriodoSeco(ano - 1981 + 1) = maxDiasSecos;
+% end
+% 
+% % Exibir os resultados
+% for ano = 1981:2023
+% fprintf('%d = %d dias consecutivos sem chuva\n', ano, maiorPeriodoSeco(ano - 1981 + 1));
+% end
+% 
+% % Função para gerar o gráfico com linha de tendência
+% function plotarGrafico(maiorPeriodoSeco)
+% anos = 1981:2023; % Vetor de anos
+% 
+% % Criar o gráfico de pontos
+% figure;
+% scatter(anos, maiorPeriodoSeco, 'filled');
+% hold on;
+% 
+% % Ajustar uma linha de tendência linear
+% p = polyfit(anos, maiorPeriodoSeco, 1);
+% yFit = polyval(p, anos);
+% 
+% % Plotar a linha de tendência
+% plot(anos, yFit, '-r', 'LineWidth', 1.5);
+% 
+% % Configurações do gráfico
+% xlabel('Ano');
+% ylabel('Maior período seco (dias)');
+% title('Maior Período Seco Anual com Linha de Tendência');
+% legend('Períodos Secos', 'Linha de Tendência');
+% grid on;
+% hold off;
+% end
+% 
+% % Chamar a função para gerar o gráfico
+% plotarGrafico(maiorPeriodoSeco);
+% 
+% % Realizar o teste de Mann-Kendall usando ktaub.m
+% % Carregar a função ktaub.m na mesma pasta ou diretório de trabalho
+% 
+% anos = (1981:2023)';
+% [taub, p, sigma, Z, S, sigma_s, sen, n] = ktaub([anos, maiorPeriodoSeco], 0.05);
+% 
+% % Converter o valor-p em um valor binário (h) com base no nível de significância
+% nivelSignificancia = 0.05;
+% h = p < nivelSignificancia;
+% 
+% % Exibir os resultados do teste de Mann-Kendall
+% fprintf('\nResultados do Teste de Mann-Kendall:\n');
+% fprintf('Tau-b de Kendall: %.4f\n', taub);
+% fprintf('Significância (h): %d (1 = tendência significativa, 0 = não significativa)\n', h);
+% fprintf('Valor-p: %.4f\n', p);
+% fprintf('Estatística Z: %.4f\n', Z);
+% fprintf('Estimativa Sen de inclinação: %.4f dias/ano\n', sen);
+% 
+% 
+% % % FAZ O SPI 1, 3 E 6 COM GRÁFICOS EM SUBPLOTS COM LEGENDA
+% % % Parâmetros e inicialização
+% anos = 1981:2023;
+% numAnos = length(anos);
+% numMeses = numAnos * 12;
+% 
+% % Inicializar vetor para precipitação mensal e SPI
+% precipMensal = zeros(numMeses, 1);
+% SPI1 = nan(numMeses, 1); % Inicializar com NaNs para distinguir valores calculados
+% SPI3 = nan(numMeses, 1);
+% SPI6 = nan(numMeses, 1);
+% 
+% % Carregar dados diários e agregar por mês
+% contadorMes = 1;
+% for ano = anos
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Determinar se o ano é bissexto e verificar o número de dias de dados
+% diasAno = size(dados, 1);
+% diasMes = [31, 28 + (diasAno == 366), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+% 
+% % Agregar a precipitação mensalmente até o número de dias disponíveis
+% startIdx = 1;
+% for mes = 1:12
+% if startIdx > diasAno % Interrompe o loop se os dados para o ano acabarem
+% break;
+% end
+% endIdx = min(startIdx + diasMes(mes) - 1, diasAno); % Ajusta para evitar exceder os dados disponíveis
+% precipMensal(contadorMes) = sum(dados(startIdx:endIdx, 1));
+% startIdx = endIdx + 1;
+% contadorMes = contadorMes + 1;
+% end
+% end
+% 
+% % Ajuste para truncar o vetor de precipitação mensal no tamanho correto
+% precipMensal = precipMensal(1:contadorMes-1);
+% 
+% % Cálculo do SPI para escalas de 1, 3 e 6 meses
+% numMeses = length(precipMensal);
+% SPI1 = nan(numMeses, 1);
+% SPI3 = nan(numMeses, 1);
+% SPI6 = nan(numMeses, 1);
+% 
+% for i = 1:numMeses
+% % SPI de 1 mês - usa todos os valores até o mês atual
+% if i >= 1
+% media1 = mean(precipMensal(1:i));
+% desvio1 = std(precipMensal(1:i));
+% if desvio1 > 0 % Evitar divisão por zero
+% SPI1(i) = (precipMensal(i) - media1) / desvio1;
+% end
+% end
+% 
+% % SPI de 3 meses
+% if i >= 3
+% media3 = mean(precipMensal(i-2:i));
+% desvio3 = std(precipMensal(i-2:i));
+% if desvio3 > 0
+% SPI3(i) = (precipMensal(i) - media3) / desvio3;
+% end
+% end
+% 
+% % SPI de 6 meses
+% if i >= 6
+% media6 = mean(precipMensal(i-5:i));
+% desvio6 = std(precipMensal(i-5:i));
+% if desvio6 > 0
+% SPI6(i) = (precipMensal(i) - media6) / desvio6;
+% end
+% end
+% end
+% 
+% % Ajuste no vetor de meses para ter o mesmo comprimento de precipMensal e SPIs
+% meses = datetime(anos(1), 1, 1) + calmonths(0:length(precipMensal)-1);
+% 
+% % Ajustar todos os vetores SPI e meses para o comprimento correto
+% SPI1 = SPI1(1:length(meses));
+% SPI3 = SPI3(1:length(meses));
+% SPI6 = SPI6(1:length(meses));
+% 
+% % Remover NaNs iniciais para evitar problemas no gráfico
+% SPI1(isnan(SPI1)) = 0;
+% SPI3(isnan(SPI3)) = 0;
+% SPI6(isnan(SPI6)) = 0;
+% 
+% % Plotar os resultados dos SPI em gráficos separados com linhas de referência para classificação de seca
+% figure('color','white');
+% 
+% % Definir níveis de seca
+% seca_moderada = -1;
+% seca_severa = -1.5;
+% seca_extrema = -2;
+% 
+% % SPI 1-Mês
+% subplot(3,1,1);
+% plot(meses, SPI1, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% % xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('SPI 1-Mês', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 1-Mês', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % SPI 3-Meses
+% subplot(3,1,2);
+% plot(meses, SPI3, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% % xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('SPI 3-Meses', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 3-Meses', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % SPI 6-Meses
+% subplot(3,1,3);
+% plot(meses, SPI6, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% xlabel('Ano', 'FontWeight', 'bold', 'FontSize',16); 
+% ylabel('SPI 6-Meses', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 6-Meses', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % Adicionar título geral
+% sgtitle('Índice SPI 1, 3 e 6 Meses (1981-2023)', 'FontWeight', 'bold', 'FontSize', 18);
+% 
+% % Adicionar legenda geral ao gráfico
+% legend('SPI', 'Seca Moderada (-1 a 0)', 'Seca Severa (-1.5 a -1)', 'Seca Extrema (-2 a -1.5)', 'Location', 'best', 'FontSize',14);
+% % FAZ O SPI 1, 3 E 6 COM GRÁFICOS EM SUBPLOTS COM LEGENDA
+% % Parâmetros e inicialização
+% anos = 1981:2023;
+% numAnos = length(anos);
+% numMeses = numAnos * 12;
+% 
+% % Inicializar vetor para precipitação mensal e SPI
+% precipMensal = zeros(numMeses, 1);
+% SPI1 = nan(numMeses, 1); % Inicializar com NaNs para distinguir valores calculados
+% SPI3 = nan(numMeses, 1);
+% SPI6 = nan(numMeses, 1);
+% 
+% % Carregar dados diários e agregar por mês
+% contadorMes = 1;
+% for ano = anos
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Determinar se o ano é bissexto e verificar o número de dias de dados
+% diasAno = size(dados, 1);
+% diasMes = [31, 28 + (diasAno == 366), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+% 
+% % Agregar a precipitação mensalmente até o número de dias disponíveis
+% startIdx = 1;
+% for mes = 1:12
+% if startIdx > diasAno % Interrompe o loop se os dados para o ano acabarem
+% break;
+% end
+% endIdx = min(startIdx + diasMes(mes) - 1, diasAno); % Ajusta para evitar exceder os dados disponíveis
+% precipMensal(contadorMes) = sum(dados(startIdx:endIdx, 1));
+% startIdx = endIdx + 1;
+% contadorMes = contadorMes + 1;
+% end
+% end
+% 
+% % Ajuste para truncar o vetor de precipitação mensal no tamanho correto
+% precipMensal = precipMensal(1:contadorMes-1);
+% 
+% % Cálculo do SPI para escalas de 1, 3 e 6 meses
+% numMeses = length(precipMensal);
+% SPI1 = nan(numMeses, 1);
+% SPI3 = nan(numMeses, 1);
+% SPI6 = nan(numMeses, 1);
+% 
+% for i = 1:numMeses
+% % SPI de 1 mês - usa todos os valores até o mês atual
+% if i >= 1
+% media1 = mean(precipMensal(1:i));
+% desvio1 = std(precipMensal(1:i));
+% if desvio1 > 0 % Evitar divisão por zero
+% SPI1(i) = (precipMensal(i) - media1) / desvio1;
+% end
+% end
+% 
+% % SPI de 3 meses
+% if i >= 3
+% media3 = mean(precipMensal(i-2:i));
+% desvio3 = std(precipMensal(i-2:i));
+% if desvio3 > 0
+% SPI3(i) = (precipMensal(i) - media3) / desvio3;
+% end
+% end
+% 
+% % SPI de 6 meses
+% if i >= 6
+% media6 = mean(precipMensal(i-5:i));
+% desvio6 = std(precipMensal(i-5:i));
+% if desvio6 > 0
+% SPI6(i) = (precipMensal(i) - media6) / desvio6;
+% end
+% end
+% end
+% 
+% % Ajuste no vetor de meses para ter o mesmo comprimento de precipMensal e SPIs
+% meses = datetime(anos(1), 1, 1) + calmonths(0:length(precipMensal)-1);
+% 
+% % Ajustar todos os vetores SPI e meses para o comprimento correto
+% SPI1 = SPI1(1:length(meses));
+% SPI3 = SPI3(1:length(meses));
+% SPI6 = SPI6(1:length(meses));
+% 
+% % Remover NaNs iniciais para evitar problemas no gráfico
+% SPI1(isnan(SPI1)) = 0;
+% SPI3(isnan(SPI3)) = 0;
+% SPI6(isnan(SPI6)) = 0;
+% 
+% % Plotar os resultados dos SPI em gráficos separados com linhas de referência para classificação de seca
+% figure('color','white');
+% 
+% % Definir níveis de seca
+% seca_moderada = -1;
+% seca_severa = -1.5;
+% seca_extrema = -2;
+% 
+% % SPI 1-Mês
+% subplot(3,1,1);
+% plot(meses, SPI1, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% % xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('SPI 1-Mês', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 1-Mês', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % SPI 3-Meses
+% subplot(3,1,2);
+% plot(meses, SPI3, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% % xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('SPI 3-Meses', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 3-Meses', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % SPI 6-Meses
+% subplot(3,1,3);
+% plot(meses, SPI6, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% xlabel('Ano', 'FontWeight', 'bold', 'FontSize',16); 
+% ylabel('SPI 6-Meses', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 6-Meses', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % Adicionar legenda geral ao gráfico
+% legend('SPI', 'Seca Moderada (-1 a 0)', 'Seca Severa (-1.5 a -1)', 'Seca Extrema (-2 a -1.5)', 'Location', 'best', 'FontSize',14);
+% %FAZ A CLIMATOLOGIA ENTRE 1991 E 2020
+% % Parâmetros e inicialização
+% anos = 1991:2020;
+% numAnos = length(anos);
+% precipMensalTotal = zeros(12, 1); % Acumulador para precipitação mensal
+% contagemMeses = zeros(12, 1); % Contador para o número de meses com dados
+% precipMensalPorAno = zeros(numAnos, 12); % Matriz para precipitação mensal por ano
+% 
+% % Carregar dados diários e calcular a precipitação média mensal para cada ano
+% for ano = anos
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Determinar se o ano é bissexto e configurar os dias por mês
+% diasAno = size(dados, 1);
+% diasMes = [31, 28 + (diasAno == 366), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+% 
+% % Acumular precipitação por mês e contar meses com dados
+% startIdx = 1;
+% for mes = 1:12
+% if startIdx > diasAno % Verifica se já ultrapassou os dados do ano
+% break;
+% end
+% 
+% endIdx = startIdx + diasMes(mes) - 1;
+% if endIdx > diasAno % Ajusta o índice se exceder o número de dias disponíveis
+% endIdx = diasAno;
+% end
+% 
+% precipMensalPorAno(ano-1990, mes) = sum(dados(startIdx:endIdx, 1)); % Armazena a precipitação mensal
+% precipMensalTotal(mes) = precipMensalTotal(mes) + precipMensalPorAno(ano-1990, mes);
+% contagemMeses(mes) = contagemMeses(mes) + 1;
+% startIdx = endIdx + 1;
+% end
+% end
+% 
+% % Calcular a média climatológica mensal (1991-2020)
+% climatologiaMensal = precipMensalTotal ./ contagemMeses;
+% 
+% 
+% % Parâmetros e inicialização
+% anos2 = 1981:2023;
+% numAnos2 = length(anos2);
+% precipMensalTotal2 = zeros(12, 1); % Acumulador para precipitação mensal
+% contagemMeses2 = zeros(12, 1); % Contador para o número de meses com dados
+% precipMensalPorAno2 = zeros(numAnos2, 12); % Matriz para precipitação mensal por ano
+% 
+% % Carregar dados diários e calcular a precipitação média mensal para cada ano
+% for ano2 = anos2
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano2);
+% dados2 = load(filename);
+% 
+% % Determinar se o ano é bissexto e configurar os dias por mês
+% diasAno2 = size(dados2, 1);
+% diasMes2 = [31, 28 + (diasAno2 == 366), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+% 
+% % Acumular precipitação por mês e contar meses com dados
+% startIdx2 = 1;
+% for mes = 1:12
+% if startIdx2 > diasAno2 % Verifica se já ultrapassou os dados do ano
+% break;
+% end
+% 
+% endIdx2 = startIdx2 + diasMes(mes) - 1;
+% if endIdx2 > diasAno2 % Ajusta o índice se exceder o número de dias disponíveis
+% endIdx2 = diasAno2;
+% end
+% 
+% precipMensalPorAno2(ano2-1980, mes) = sum(dados2(startIdx2:endIdx2, 1)); % Armazena a precipitação mensal
+% precipMensalTotal2(mes) = precipMensalTotal2(mes) + precipMensalPorAno2(ano2-1980, mes);
+% contagemMeses2(mes) = contagemMeses2(mes) + 1;
+% startIdx2 = endIdx2 + 1;
+% end
+% end
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% figure('Color','white')
+% h=boxplot(precipMensalPorAno2,'Colors','k','Symbol','o')
+% set(h,{'linew'},{2})
+% anoc={'J','F','M','A','M','J','J','A','S','O','N','D'};
+% set(gca, 'XTickLabel', anoc,'FontSize',20);
+% hold on
+% plot(climatologiaMensal,'r', 'LineWidth', 2)
+% legend('climatologia mensal (1991-2020)','Fontsize',16)
+% title('Boxplot precipitação mensal (1981-2023)','Fontsize',20)
+% 
+% %climatologias sazonais
+% ver=climatologiaMensal(1,1)+climatologiaMensal(2,1)+climatologiaMensal(12,1);
+% out=climatologiaMensal(3,1)+climatologiaMensal(4,1)+climatologiaMensal(5,1);
+% inv=climatologiaMensal(6,1)+climatologiaMensal(7,1)+climatologiaMensal(8,1);
+% pri=climatologiaMensal(9,1)+climatologiaMensal(10,1)+climatologiaMensal(11,1);
+% clim_saz=[ver;out;inv;pri];
+% 
+% 
+% figure('Color','white')
+% x={'VERÃO','OUTONO','INVERNO','PRIMAVERA'};
+% 
+% % x = ["VERÃO" "OUTONO" "INVERNO" "PRIMAVERA"];
+% bar(x,clim_saz)
+% set(gca, 'XTickLabel', x,'FontSize',20);
+% clim_anual=ver+out+inv+pri
+% 
+% h=boxplot(mesmen,'Colors','k','Symbol','o')
+% set(h,{'linew'},{2})
+% anoc={'JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'};
+% set(gca, 'XTickLabel', anoc,'FontSize',20, 'FontName', 'Times New Roman');
+% 
+% 
+% return
+% 
+% 
+% % Calcular o desvio padrão
+% desvioMensal = std(precipMensalPorAno, 0, 1); % Calcular ao longo das linhas
+% 
+% % Calcular intervalos de confiança (95%)
+% erroPadrao = desvioMensal ./ sqrt(contagemMeses);
+% ICinferior = climatologiaMensal - 1.96 * erroPadrao;
+% ICsuperior = climatologiaMensal + 1.96 * erroPadrao;
+% 
+% % Criar o vetor de meses para o gráfico
+% meses = datetime(2024, 1, 1) + calmonths(0:11); % Rótulos dos meses
+% figure;
+% hold on;
+% 
+% % Gráfico da média mensal
+% bar(meses, climatologiaMensal, 'b');
+% 
+% % Preencher o intervalo de confiança
+% xFill = [meses; flipud(meses)];
+% yFill = [ICinferior; flipud(ICsuperior)];
+% 
+% % Verificar se os vetores têm o mesmo tamanho
+% if length(xFill) == length(yFill)
+% fill(xFill, yFill, 'r', 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+% else
+% error('Os vetores xFill e yFill não têm o mesmo tamanho.');
+% end
+% 
+% % Adicionar elementos ao gráfico
+% xlabel('Mês'); ylabel('Precipitação Média (mm)');
+% title('Climatologia de Precipitação Mensal (1981-2023)');
+% legend('Média Mensal', 'Intervalo de Confiança (95%)');
+% grid on;
+% 
+% % Análise de Tendência (regressão linear)
+% x = 1:12; % Meses
+% p = polyfit(x, climatologiaMensal', 1); % Regressão linear
+% tendencia = polyval(p, x);
+% plot(meses, tendencia, 'k--', 'DisplayName', 'Tendência Linear');
+% 
+% % Calcular a significância estatística (ANOVA)
+% % A ANOVA precisa de um vetor que representa os grupos
+% % Aqui, vamos criar um vetor de grupos (1 a 12) para cada mês de cada ano
+% groups = repmat(1:12, numAnos, 1); % Grupos para os meses
+% p_value = anova1(precipMensalPorAno, groups(:), 'off'); % Use uma matriz 2D para a ANOVA
+% disp(['P-Value da ANOVA: ', num2str(p_value)]);
+% 
+% hold off;
+% 
+% 
+% 
+% % Parâmetros e inicialização
+% anos = 1981:2023;
+% numAnos = length(anos);
+% mesesJAS = [6, 7, 8, 9]; % Junho a Setembro
+% somaPrecipitacao = zeros(numAnos, 1); % Acumulador para precipitação total
+% 
+% % Carregar dados diários e calcular a soma da precipitação para junho a setembro
+% for ano = anos
+% % Carregar o arquivo de dados do ano atual
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano);
+% dados = load(filename);
+% 
+% % Determinar se o ano é bissexto e configurar os dias por mês
+% diasAno = size(dados, 1);
+% diasMes = [31, 28 + (diasAno == 366), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+% 
+% % Acumular precipitação para junho, julho, agosto e setembro
+% for mes = mesesJAS
+% startIdx = sum(diasMes(1:mes-1)) + 1; % Índice de início do mês
+% endIdx = startIdx + diasMes(mes) - 1; % Índice de fim do mês
+% 
+% if endIdx > diasAno % Ajusta o índice se exceder o número de dias disponíveis
+% endIdx = diasAno;
+% end
+% 
+% somaPrecipitacao(ano-1980) = somaPrecipitacao(ano-1980) + sum(dados(startIdx:endIdx, 1)); % Soma da precipitação
+% end
+% end
+% 
+% % Calcular a redução total na precipitação
+% reducaoTotal = somaPrecipitacao(1) - somaPrecipitacao(end); % Redução total entre o primeiro e o último ano
+% 
+% % Teste de Mann-Kendall
+% h = mannKendall(somaPrecipitacao); % Função para calcular o teste de Mann-Kendall
+% resultadoTeste = h(1); % Resultado do teste (0 ou 1)
+% 
+% % Criar o gráfico da soma da precipitação
+% figure;
+% plot(anos, somaPrecipitacao, 'o', 'MarkerFaceColor', 'b', 'MarkerEdgeColor', 'b', 'DisplayName', 'Soma da Precipitação (Junho a Setembro)');
+% xlabel('Ano'); ylabel('Precipitação Total (mm)');
+% title('Soma da Precipitação de Junho a Setembro (1981-2023)');
+% grid on;
+% hold on;
+% 
+% % Adicionar linha de tendência
+% p = polyfit(anos, somaPrecipitacao, 1); % Regressão linear
+% tendencia = polyval(p, anos);
+% plot(anos, tendencia, 'r', 'LineWidth', 2, 'DisplayName', 'Tendência Linear'); % Linha de tendência sólida
+% 
+% % Adicionar legenda
+% legend('Location', 'best');
+% 
+% % Exibir resultados
+% fprintf('Redução total na precipitação de %d a %d: %.2f mm\n', anos(1), anos(end), reducaoTotal);
+% if resultadoTeste == 1
+% fprintf('Tendência significativa detectada.\n');
+% else
+% fprintf('Nenhuma tendência significativa detectada.\n');
+% end
+% 
+% hold off;
+% 
+% % Função para o teste de Mann-Kendall
+% function h = mannKendall(data)
+% n = length(data);
+% S = 0;
+% for k = 1:n-1
+% for j = k+1:n
+% S = S + sign(data(j) - data(k));
+% end
+% end
+% varS = (n * (n - 1) * (2 * n + 5) - sum(1:(n-1).^2)) / 18; % Variância
+% Z = (S - 1) / sqrt(varS); % Estatística Z
+% p_value = 2 * (1 - normcdf(abs(Z))); % p-valor
+% 
+% % Retornar 1 se p-valor < 0.05, caso contrário 0
+% if p_value < 0.05
+% result = 1; % Tendência significativa
+% else
+% result = 0; % Nenhuma tendência significativa
+% end
+% 
+% h = [result]; % Retorna apenas o resultado 0 ou 1
+% end
+% % FAZ O SPI 1, 3 E 6 COM GRÁFICOS EM SUBPLOTS COM LEGENDA 
+% %(com dados de 2023 completos)
+% % Parâmetros e inicialização
+% anos = 1981:2023;
+% numAnos = length(anos);
+% numMeses = numAnos * 12;
+% 
+% % O vetor precipMensal deve agora ser igual ao vetor de dados já carregados
+% % diretamente da variável precipMensalTotal2
+% precipMensal = precipMensalTotal2;
+% 
+% % Verifique se o comprimento de precipMensalTotal2 é igual ao número de meses que você espera
+% if length(precipMensal) ~= numMeses
+% error('O vetor precipMensalTotal2 não tem o comprimento esperado!');
+% end
+% 
+% % Cálculo do SPI para escalas de 1, 3 e 6 meses
+% numMeses = length(precipMensal);
+% SPI1 = nan(numMeses, 1);
+% SPI3 = nan(numMeses, 1);
+% SPI6 = nan(numMeses, 1);
+% 
+% for i = 1:numMeses
+% % SPI de 1 mês - usa todos os valores até o mês atual
+% if i >= 1
+% media1 = mean(precipMensal(1:i));
+% desvio1 = std(precipMensal(1:i));
+% if desvio1 > 0 % Evitar divisão por zero
+% SPI1(i) = (precipMensal(i) - media1) / desvio1;
+% end
+% end
+% 
+% % SPI de 3 meses
+% if i >= 3
+% media3 = mean(precipMensal(i-2:i));
+% desvio3 = std(precipMensal(i-2:i));
+% if desvio3 > 0
+% SPI3(i) = (precipMensal(i) - media3) / desvio3;
+% end
+% end
+% 
+% % SPI de 6 meses
+% if i >= 6
+% media6 = mean(precipMensal(i-5:i));
+% desvio6 = std(precipMensal(i-5:i));
+% if desvio6 > 0
+% SPI6(i) = (precipMensal(i) - media6) / desvio6;
+% end
+% end
+% end
+% 
+% % Ajuste no vetor de meses para ter o mesmo comprimento de precipMensal e SPIs
+% meses = datetime(anos(1), 1, 1) + calmonths(0:length(precipMensal)-1);
+% 
+% % Ajustar todos os vetores SPI e meses para o comprimento correto
+% SPI1 = SPI1(1:length(meses));
+% SPI3 = SPI3(1:length(meses));
+% SPI6 = SPI6(1:length(meses));
+% 
+% % Remover NaNs iniciais para evitar problemas no gráfico
+% SPI1(isnan(SPI1)) = 0;
+% SPI3(isnan(SPI3)) = 0;
+% SPI6(isnan(SPI6)) = 0;
+% 
+% % Plotar os resultados dos SPI em gráficos separados com linhas de referência para classificação de seca
+% figure('color','white');
+% 
+% % Definir níveis de seca
+% seca_moderada = -1;
+% seca_severa = -1.5;
+% seca_extrema = -2;
+% 
+% % SPI 1-Mês
+% subplot(3,1,1);
+% plot(meses, SPI1, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% % xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('SPI 1-Mês', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 1-Mês', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % SPI 3-Meses
+% subplot(3,1,2);
+% plot(meses, SPI3, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% % xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('SPI 3-Meses', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 3-Meses', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % SPI 6-Meses
+% subplot(3,1,3);
+% plot(meses, SPI6, '-k', 'LineWidth', 1.5); % Aumentar a espessura da linha
+% yline(seca_moderada, '--k' , 'LineWidth', 1.5);
+% yline(seca_severa, '--r', 'LineWidth', 1.5);
+% yline(seca_extrema, '--m', 'LineWidth', 1.5);
+% xlabel('Ano', 'FontWeight', 'bold', 'FontSize',16); 
+% ylabel('SPI 6-Meses', 'FontWeight', 'bold', 'FontSize',16);
+% % title('SPI 6-Meses', 'FontWeight', 'bold');
+% ylim([-3 3])
+% yticks([-3:0.5:3])
+% grid on;
+% 
+% % Adicionar legenda geral ao gráfico
+% legend('SPI', 'Seca Moderada (-1 a 0)', 'Seca Severa (-1.5 a -1)', 'Seca Extrema (-2 a -1.5)', 'Location', 'best', 'FontSize',14);
+% % Climatologia anual para VMVPLN gráfico de pontos
+% anos = 1981:2023; 
+% numAnos = length(anos); 
+% precipAnual = zeros(numAnos, 1); 
+% 
+% % Loop para carregar os dados de cada ano e calcular a precipitação anual
+% for i = 1:numAnos 
+% ano = anos(i);
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano); 
+% 
+% % Carregar os dados do ano atual 
+% dados = load(filename); 
+% precipAnual(i) = sum(dados(:,1)); % Soma total da precipitação do ano 
+% end 
+% 
+% % Criar gráfico 
+% figure; 
+% hold on; 
+% scatter(anos, precipAnual, 'bo', 'filled'); % Pontos azuis sólidos 
+% p = polyfit(anos', precipAnual, 1); % Ajuste de linha de tendência 
+% yTrend = polyval(p, anos); 
+% plot(anos, yTrend, '-r', 'LineWidth', 2); % Linha de tendência vermelha sólida 
+% 
+% % Personalização do gráfico 
+% xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('Precipitação Total Anual (mm)', 'FontWeight', 'bold'); 
+% title('Climatologia para a Região Metropolitana do Vale do Paraíba e Litoral Norte (1981-2023)', 'FontWeight', 'bold'); 
+% grid on; 
+% legend('Precipitação Anual', 'Linha de Tendência', 'Location', 'best'); 
+% hold off;
+% % Configuração inicial da CLIMATOLOGIA COM VALORES TOTAIS DE CADA ANO
+% anos = 1981:2023; 
+% numAnos = length(anos); 
+% precipAnual = zeros(numAnos, 1); 
+% 
+% % Loop para carregar os dados de cada ano e calcular a precipitação anual
+% for i = 1:numAnos 
+% ano = anos(i);
+% filename = sprintf('espacial_RMVPLN_day%d.txt', ano); 
+% 
+% % Carregar os dados do ano atual 
+% dados = load(filename); 
+% precipAnual(i) = sum(dados(:,1)); % Soma total da precipitação do ano 
+% end 
+% 
+% % Criar gráfico 
+% figure; 
+% hold on; 
+% scatter(anos, precipAnual, 'bo', 'filled'); % Pontos azuis sólidos 
+% 
+% % Ajuste de linha de tendência linear
+% p = polyfit(anos', precipAnual, 1); 
+% yTrend = polyval(p, anos); 
+% plot(anos, yTrend, '-r', 'LineWidth', 2); % Linha de tendência vermelha sólida 
+% 
+% % Teste de Mann-Kendall
+% MK_result = mann_kendall(precipAnual);
+% 
+% % Personalização do gráfico 
+% xlabel('Ano', 'FontWeight', 'bold'); 
+% ylabel('Precipitação Total Anual (mm)', 'FontWeight', 'bold'); 
+% title('Climatologia para a Região Metropolitana do Vale do Paraíba e Litoral Norte (1981-2023)', 'FontWeight', 'bold'); 
+% grid on; 
+% legend('Precipitação Anual', 'Linha de Tendência', 'Location', 'best'); 
+% hold off; 
+% 
+% % Exibir resultado do teste de Mann-Kendall
+% fprintf('Teste de Mann-Kendall: %d\n', MK_result);
+% 
+% %% Função de Teste de Mann-Kendall
+% function MK = mann_kendall(x)
+% n = length(x);
+% S = 0;
+% for i = 1:n-1
+% for j = i+1:n
+% S = S + sign(x(j) - x(i));
+% end
+% end
+% 
+% % Calcular variância de S
+% varS = (n * (n - 1) * (2 * n + 5)) / 18;
+% Z = S / sqrt(varS); % Estatística padronizada
+% 
+% % Definir um nível de significância (exemplo: alpha = 0.05 para 95% de confiança)
+% alpha = 0.05;
+% Z_critico = norminv(1 - alpha / 2);
+% 
+% % Se |Z| for maior que Z_critico, tendência é significativa
+% MK = abs(Z) > Z_critico;
+% end
