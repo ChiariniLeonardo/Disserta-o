@@ -1,0 +1,341 @@
+todos os códigos de queimadas
+% % Caracterização do ano de 1991 teste
+% % Limpeza do ambiente
+% clc;
+% clear;
+% 
+% % Carrega os dados da planilha com o caminho completo
+% data = readtable('C:\Users\unesp\Documents\LUANA\Queimadas\Dados_queimadas_vppln.xlsx');
+% 
+% % Filtra as linhas para o ano de 1991
+% dados_1991 = data(data.year == 1991, :); % Utiliza a coluna 'year' para o ano
+% 
+% % Obtém os tipos de área queimada da coluna 'lulc' (Tipo de Área)
+% tipos_queimadas = dados_1991.lulc; % Usa a coluna 'lulc' para o tipo de área queimada
+% 
+% % Define as categorias e seus códigos correspondentes
+% categorias = {'Forest', 'Forest Formation', 'Savanna Formation', 'Mangrove', 'Floodable Forest', ...
+% 'Wooded Sandbank Vegetation', 'Non Forest Natural Formation', 'Wetland', 'Grassland', ...
+% 'Hypersaline Tidal Flat', 'Rocky Outcrop', 'Herbaceous Sandbank Vegetation', ...
+% 'Other non Forest Formations', 'Farming', 'Pasture', 'Agriculture', 'Temporary Crop', ...
+% 'Soybean', 'Sugar cane', 'Rice', 'Cotton', 'Other Temporary Crops', 'Perennial Crop', ...
+% 'Coffee', 'Citrus', 'Palm Oil', 'Other Perennial Crops', 'Forest Plantation', ...
+% 'Mosaic of Uses', 'Non vegetated area', 'Beach, Dune and Sand Spot', 'Urban Area', ...
+% 'Mining', 'Other non Vegetated Areas', 'Water', 'River, Lake and Ocean', ...
+% 'Aquaculture', 'Not Observed'};
+% 
+% codigos = [1, 3, 4, 5, 6, 49, 10, 11, 12, 32, 29, 50, 13, 14, 15, 18, 19, ...
+% 39, 20, 40, 62, 41, 36, 46, 47, 35, 48, 9, 21, 22, 23, 24, 30, ...
+% 25, 26, 33, 31, 27];
+% 
+% % Conta a ocorrência de cada tipo de área queimada
+% contagens = zeros(size(categorias));
+% for i = 1:length(codigos)
+% contagens(i) = sum(tipos_queimadas == codigos(i));
+% end
+% 
+% % Remove categorias não utilizadas
+% categorias_usadas = categorias(contagens > 0);
+% contagens_usadas = contagens(contagens > 0);
+% 
+% % Plota o gráfico de pizza
+% figure;
+% pie(contagens_usadas, categorias_usadas);
+% title('Distribuição das Áreas Queimadas por Tipo de Uso do Solo (1991)');
+% % separado por décadas
+% % Limpeza do ambiente
+% clc;
+% clear;
+% 
+% % Carrega os dados da planilha com o caminho completo
+% data = readtable('C:\Users\unesp\Documents\LUANA\Queimadas\Dados_queimadas_vppln.xlsx');
+% 
+% % Define as categorias e seus códigos correspondentes
+% categorias = {'Forest', 'Forest Formation', 'Savanna Formation', 'Mangrove', 'Floodable Forest', ...
+% 'Wooded Sandbank Vegetation', 'Non Forest Natural Formation', 'Wetland', 'Grassland', ...
+% 'Hypersaline Tidal Flat', 'Rocky Outcrop', 'Herbaceous Sandbank Vegetation', ...
+% 'Other non Forest Formations', 'Farming', 'Pasture', 'Agriculture', 'Temporary Crop', ...
+% 'Soybean', 'Sugar cane', 'Rice', 'Cotton', 'Other Temporary Crops', 'Perennial Crop', ...
+% 'Coffee', 'Citrus', 'Palm Oil', 'Other Perennial Crops', 'Forest Plantation', ...
+% 'Mosaic of Uses', 'Non vegetated area', 'Beach, Dune and Sand Spot', 'Urban Area', ...
+% 'Mining', 'Other non Vegetated Areas', 'Water', 'River, Lake and Ocean', ...
+% 'Aquaculture', 'Not Observed'};
+% 
+% codigos = [1, 3, 4, 5, 6, 49, 10, 11, 12, 32, 29, 50, 13, 14, 15, 18, 19, ...
+% 39, 20, 40, 62, 41, 36, 46, 47, 35, 48, 9, 21, 22, 23, 24, 30, ...
+% 25, 26, 33, 31, 27];
+% 
+% % Intervalos de anos
+% intervalos_anos = [1985 1994; 1995 2004; 2005 2014; 2015 2022];
+% 
+% % Criar uma figura com subplots para cada intervalo
+% figure;
+% 
+% % Loop pelos intervalos de anos
+% for i = 1:size(intervalos_anos, 1)
+% % Filtra os dados para o intervalo de anos
+% dados_intervalo = data(data.year >= intervalos_anos(i, 1) & data.year <= intervalos_anos(i, 2), :);
+% 
+% % Obtém os tipos de área queimada para o intervalo de anos
+% tipos_queimadas = dados_intervalo.LULC; % Usa a coluna 'lulc' para o tipo de área queimada
+% 
+% % Conta a ocorrência de cada tipo de área queimada
+% contagens = zeros(size(categorias));
+% for j = 1:length(codigos)
+% contagens(j) = sum(tipos_queimadas == codigos(j));
+% end
+% 
+% % Remove categorias não utilizadas
+% categorias_usadas = categorias(contagens > 0);
+% contagens_usadas = contagens(contagens > 0);
+% 
+% % Subplot para o intervalo de anos
+% subplot(2, 2, i);
+% pie(contagens_usadas, categorias_usadas);
+% title(['Distribuição das Áreas Queimadas ' num2str(intervalos_anos(i, 1)) ' - ' num2str(intervalos_anos(i, 2))]);
+% end
+% % todo o período
+% % Limpeza do ambiente
+% clc;
+% clear;
+% 
+% % Carrega os dados da planilha com o caminho completo
+% data = readtable('C:\Users\unesp\Documents\LUANA\Queimadas\Dados_queimadas_vppln.xlsx');
+% 
+% % Define as categorias e seus códigos correspondentes
+% categorias = {'Forest', 'Forest Formation', 'Savanna Formation', 'Mangrove', 'Floodable Forest', ...
+% 'Wooded Sandbank Vegetation', 'Non Forest Natural Formation', 'Wetland', 'Grassland', ...
+% 'Hypersaline Tidal Flat', 'Rocky Outcrop', 'Herbaceous Sandbank Vegetation', ...
+% 'Other non Forest Formations', 'Farming', 'Pasture', 'Agriculture', 'Temporary Crop', ...
+% 'Soybean', 'Sugar cane', 'Rice', 'Cotton', 'Other Temporary Crops', 'Perennial Crop', ...
+% 'Coffee', 'Citrus', 'Palm Oil', 'Other Perennial Crops', 'Forest Plantation', ...
+% 'Mosaic of Uses', 'Non vegetated area', 'Beach, Dune and Sand Spot', 'Urban Area', ...
+% 'Mining', 'Other non Vegetated Areas', 'Water', 'River, Lake and Ocean', ...
+% 'Aquaculture', 'Not Observed'};
+% 
+% codigos = [1, 3, 4, 5, 6, 49, 10, 11, 12, 32, 29, 50, 13, 14, 15, 18, 19, ...
+% 39, 20, 40, 62, 41, 36, 46, 47, 35, 48, 9, 21, 22, 23, 24, 30, ...
+% 25, 26, 33, 31, 27];
+% 
+% % Filtra todos os dados (de 1985 a 2022)
+% dados_todos = data; % Não filtra, usa todos os dados
+% 
+% % Obtém os tipos de área queimada para todos os dados
+% tipos_queimadas = dados_todos.lulc; % Usa a coluna 'lulc' para o tipo de área queimada
+% 
+% % Conta a ocorrência de cada tipo de área queimada
+% contagens = zeros(size(categorias));
+% for i = 1:length(codigos)
+% contagens(i) = sum(tipos_queimadas == codigos(i));
+% end
+% 
+% % Remove categorias não utilizadas
+% categorias_usadas = categorias(contagens > 0);
+% contagens_usadas = contagens(contagens > 0);
+% 
+% % Plota o gráfico de pizza para o período total (1985-2022)
+% figure;
+% pie(contagens_usadas, categorias_usadas);
+% title('Distribuição das Áreas Queimadas por Tipo de Uso do Solo (1985-2022)');
+% % Área queimada por tipo de uso do solo em linhas
+% clc;
+% clear;
+% 
+% % Carrega os dados da planilha com o caminho completo
+% data = readtable('C:\Users\unesp\Documents\LUANA\Queimadas\Dados_queimadas_vppln.xlsx');
+% 
+% % Define as categorias e seus códigos correspondentes
+% categorias = {'Forest', 'Forest Formation', 'Savanna Formation', 'Mangrove', 'Floodable Forest', ...
+% 'Wooded Sandbank Vegetation', 'Non Forest Natural Formation', 'Wetland', 'Grassland', ...
+% 'Hypersaline Tidal Flat', 'Rocky Outcrop', 'Herbaceous Sandbank Vegetation', ...
+% 'Other non Forest Formations', 'Farming', 'Pasture', 'Agriculture', 'Temporary Crop', ...
+% 'Soybean', 'Sugar cane', 'Rice', 'Cotton', 'Other Temporary Crops', 'Perennial Crop', ...
+% 'Coffee', 'Citrus', 'Palm Oil', 'Other Perennial Crops', 'Forest Plantation', ...
+% 'Mosaic of Uses', 'Non vegetated area', 'Beach, Dune and Sand Spot', 'Urban Area', ...
+% 'Mining', 'Other non Vegetated Areas', 'Water', 'River, Lake and Ocean', ...
+% 'Aquaculture', 'Not Observed'};
+% 
+% codigos = [1, 3, 4, 5, 6, 49, 10, 11, 12, 32, 29, 50, 13, 14, 15, 18, 19, ...
+% 39, 20, 40, 62, 41, 36, 46, 47, 35, 48, 9, 21, 22, 23, 24, 30, ...
+% 25, 26, 33, 31, 27];
+% 
+% anos = 1985:2022;
+% numAnos = length(anos);
+% numCategorias = length(categorias);
+% 
+% % Inicializa a matriz de contagem
+% contagens = zeros(numCategorias, numAnos);
+% 
+% % Loop por ano e categoria para contar ocorrências
+% for i = 1:numAnos
+% anoAtual = anos(i);
+% dadosAno = data(data.year == anoAtual, :);
+% 
+% for j = 1:numCategorias
+% contagens(j, i) = sum(dadosAno.LULC == codigos(j));
+% end
+% end
+% 
+% % Filtra apenas categorias que apareceram em algum ano
+% categorias_usadas = categorias(any(contagens, 2));
+% contagens_usadas = contagens(any(contagens, 2), :);
+% 
+% % Plot do gráfico de linhas
+% figure;
+% hold on;
+% colors = lines(size(contagens_usadas, 1)); % Cores diferentes para cada linha
+% 
+% for i = 1:size(contagens_usadas, 1)
+% plot(anos, contagens_usadas(i, :), 'LineWidth', 2, 'Color', colors(i, :));
+% end
+% 
+% xlabel('Ano');
+% ylabel('Número de Registros de Queimadas');
+% title('Evolução das Áreas Queimadas por Tipo de Uso do Solo (1985–2022)');
+% legend(categorias_usadas, 'Location', 'northeastoutside');
+% grid on;
+% hold off;
+% clc;
+% clear;
+% 
+% % Carrega os dados da planilha
+% data = readtable('C:\Users\unesp\Documents\LUANA\Queimadas\Dados_queimadas_vppln.xlsx');
+% 
+% % Categorias traduzidas
+% categorias = {'Floresta', 'Formação Florestal', 'Formação Savânica', 'Manguezal', 'Floresta Alagável', ...
+% 'Vegetação de Restinga Arborizada', 'Formação Natural não Florestal', 'Áreas Úmidas (Wetland)', 'Campo Nativo', ...
+% 'Planície de Maré Hipersalina', 'Afloramento Rochoso', 'Vegetação de Restinga Herbácea', ...
+% 'Outras Formações Naturais não Florestais', 'Área Agrícola', 'Pasto', 'Agricultura', 'Lavoura Temporária', ...
+% 'Soja', 'Cana-de-Açúcar', 'Arroz', 'Algodão', 'Outras Lavouras Temporárias', 'Lavoura Permanente', ...
+% 'Café', 'Citros', 'Dendê (Palm Oil)', 'Outras Lavouras Permanentes', 'Plantação Florestal', ...
+% 'Mosaico de Usos', 'Área não Vegetada', 'Praia, Duna e Areal', 'Área Urbana', ...
+% 'Mineração', 'Outras Áreas não Vegetadas', 'Água', 'Rio, Lago e Oceano', ...
+% 'Aquicultura', 'Não Observado'};
+% 
+% % Códigos correspondentes
+% codigos = [1, 3, 4, 5, 6, 49, 10, 11, 12, 32, 29, 50, 13, 14, 15, 18, 19, ...
+% 39, 20, 40, 62, 41, 36, 46, 47, 35, 48, 9, 21, 22, 23, 24, 30, ...
+% 25, 26, 33, 31, 27];
+% 
+% anos = 1985:2022;
+% numAnos = length(anos);
+% numCategorias = length(categorias);
+% 
+% % Inicializa a matriz de contagem
+% contagens = zeros(numCategorias, numAnos);
+% 
+% % Contagem por ano e categoria
+% for i = 1:numAnos
+% anoAtual = anos(i);
+% dadosAno = data(data.year == anoAtual, :);
+% for j = 1:numCategorias
+% contagens(j, i) = sum(dadosAno.LULC == codigos(j));
+% end
+% end
+% 
+% % Filtrar categorias usadas
+% categorias_usadas = categorias(any(contagens, 2));
+% contagens_usadas = contagens(any(contagens, 2), :);
+% 
+% % Inicializa cores com padrão e depois substitui conforme desejado
+% numUsadas = length(categorias_usadas);
+% colors = lines(numUsadas); % paleta inicial automática
+% 
+% % Substituir cores específicas
+% for i = 1:numUsadas
+% nome = categorias_usadas{i};
+% if strcmp(nome, 'Mosaico de Usos')
+% colors(i, :) = [0 0 0]; % preto
+% elseif strcmp(nome, 'Plantação Florestal')
+% colors(i, :) = [1 0 1]; % magenta
+% elseif strcmp(nome, 'Afloramento Rochoso')
+% colors(i, :) = [0 0.4470 0.7410]; % azul
+% elseif strcmp(nome, 'Outras Lavouras Temporárias')
+% colors(i, :) = [0.59 0.29 0]; % marrom claro
+% elseif strcmp(nome, 'Formação Florestal')
+% colors(i, :) = [1.0 0.5 0.1]; % laranja
+% end
+% end
+% 
+% % Plotagem
+% figure;
+% hold on;
+% 
+% for i = 1:size(contagens_usadas, 1)
+% plot(anos, contagens_usadas(i, :), 'LineWidth', 2, 'Color', colors(i, :));
+% end
+% 
+% xlabel('Ano');
+% ylabel('Número de Registros de Queimadas');
+% title('Evolução das Áreas Queimadas por Tipo de Uso do Solo (1985–2022)');
+% legend(categorias_usadas, 'Location', 'northeastoutside');
+% grid on;
+% hold off;
+% clc;
+% clear;
+% 
+% % Carrega os dados
+% data = readtable('C:\Users\unesp\Documents\LUANA\Queimadas\Dados_queimadas_vppln.xlsx');
+% 
+% % Define categorias e códigos
+% categorias = {'Forest', 'Forest Formation', 'Savanna Formation', 'Mangrove', 'Floodable Forest', ...
+% 'Wooded Sandbank Vegetation', 'Non Forest Natural Formation', 'Wetland', 'Grassland', ...
+% 'Hypersaline Tidal Flat', 'Rocky Outcrop', 'Herbaceous Sandbank Vegetation', ...
+% 'Other non Forest Formations', 'Farming', 'Pasture', 'Agriculture', 'Temporary Crop', ...
+% 'Soybean', 'Sugar cane', 'Rice', 'Cotton', 'Other Temporary Crops', 'Perennial Crop', ...
+% 'Coffee', 'Citrus', 'Palm Oil', 'Other Perennial Crops', 'Forest Plantation', ...
+% 'Mosaic of Uses', 'Non vegetated area', 'Beach, Dune and Sand Spot', 'Urban Area', ...
+% 'Mining', 'Other non Vegetated Areas', 'Water', 'River, Lake and Ocean', ...
+% 'Aquaculture', 'Not Observed'};
+% 
+% codigos = [1, 3, 4, 5, 6, 49, 10, 11, 12, 32, 29, 50, 13, 14, 15, 18, 19, ...
+% 39, 20, 40, 62, 41, 36, 46, 47, 35, 48, 9, 21, 22, 23, 24, 30, ...
+% 25, 26, 33, 31, 27];
+% 
+% anos_desejados = [1994, 1999, 2001, 2003];
+% 
+% % Figura com 4 subplots
+% figure('Position', [100, 100, 1400, 800]); % janela maior para caber tudo
+% 
+% for idx = 1:4
+% ano = anos_desejados(idx);
+% 
+% % Filtra dados para o ano específico
+% dados_ano = data(data.year == ano, :);
+% 
+% % Inicializa contagem por mês
+% contagens_mensais = zeros(length(categorias), 12);
+% 
+% for mes = 1:12
+% dados_mes = dados_ano(dados_ano.month == mes, :);
+% for j = 1:length(codigos)
+% contagens_mensais(j, mes) = sum(dados_mes.LULC == codigos(j));
+% end
+% end
+% 
+% % Remove categorias sem ocorrência
+% categorias_usadas = categorias(any(contagens_mensais, 2));
+% contagens_usadas = contagens_mensais(any(contagens_mensais, 2), :);
+% 
+% % Subplot
+% subplot(2, 2, idx);
+% hold on;
+% cores = lines(size(contagens_usadas, 1));
+% 
+% for k = 1:size(contagens_usadas, 1)
+% plot(1:12, contagens_usadas(k, :), 'LineWidth', 2, 'Color', cores(k, :));
+% end
+% 
+% title(['Ocorrência de Queimadas - ' num2str(ano)]);
+% xlabel('Mês');
+% ylabel('Número de Ocorrências');
+% xticks(1:12);
+% xlim([1 12]);
+% grid on;
+% 
+% if idx == 1
+% legend(categorias_usadas, 'Location', 'eastoutside'); % mostra legenda só no primeiro gráfico
+% end
+% 
+% hold off;
+% end
